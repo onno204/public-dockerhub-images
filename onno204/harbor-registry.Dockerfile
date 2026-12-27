@@ -1,7 +1,7 @@
 # Copied from https://github.com/goharbor/harbor/blob/main/make/photon/registry/Dockerfile
 
 # START: https://github.com/goharbor/harbor/blob/main/make/photon/registry/Dockerfile.binary
-FROM golang:1.23.2 as go-binary
+FROM golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a as go-binary
 
 ENV DISTRIBUTION_DIR /go/src/github.com/docker/distribution
 ENV BUILDTAGS include_oss include_gcs
@@ -18,7 +18,7 @@ COPY --chmod=0755 ./onno204/harbor-registry $DISTRIBUTION_DIR
 RUN CGO_ENABLED=0 make PREFIX=/go clean binaries
 
 # START: https://github.com/goharbor/harbor/blob/main/make/photon/registry/Dockerfile.base
-FROM photon:5.0 as photon-builder
+FROM photon:5.0@sha256:3d7e9a35fd55277a056d9e1c54841e6b862a8df7e0caa56fa9c0453969f5329d as photon-builder
 
 ENV PGDATA /var/lib/postgresql/data
 
