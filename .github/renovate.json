@@ -1,0 +1,17 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "docker:pinDigests"],
+  "enabledManagers": ["dockerfile"],
+  "ignorePaths": ["onno204/archive/**"],
+  "packageRules": [
+    {
+      "description": "Automerge non-major Docker image updates",
+      "matchDatasources": ["docker"],
+      "matchUpdateTypes": ["pinDigest", "digest", "patch", "minor"],
+      "groupName": "docker updates",
+      "automerge": true,
+      "automergeType": "pr",
+      "ignoreTests": true
+    }
+  ]
+}
