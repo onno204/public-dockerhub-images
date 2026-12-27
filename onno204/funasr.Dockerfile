@@ -1,4 +1,4 @@
-FROM ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f AS builder
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS builder
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -52,7 +52,7 @@ RUN mkdir -p /build/FunASR/runtime/websocket/build && \
     find . -name "*.so*" -exec cp {} /build/libs/ \; && \
     cp /build/FunASR/runtime/onnxruntime/third_party/onnxruntime-linux-x64-1.14.0/lib/libonnxruntime.so* /build/libs/
 
-FROM ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8 \
