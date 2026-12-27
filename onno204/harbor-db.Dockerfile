@@ -1,7 +1,7 @@
 # Copied from https://github.com/goharbor/harbor/blob/main/make/photon/db/Dockerfile.base
 
 # START: https://github.com/goharbor/harbor/blob/main/make/photon/db/Dockerfile.base
-FROM photon:5.0 as photon-builder
+FROM photon:5.0@sha256:3d7e9a35fd55277a056d9e1c54841e6b862a8df7e0caa56fa9c0453969f5329d as photon-builder
 
 ENV PGDATA /var/lib/postgresql/data
 
